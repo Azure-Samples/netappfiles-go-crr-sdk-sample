@@ -9,6 +9,7 @@ package utils
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io/ioutil"
 	"log"
@@ -119,5 +120,5 @@ func GetSubscriptionId() (string, error) {
 	}
 	errs = append(errs, fmt.Sprintf("GetSubscriptionIdFromAzCli error: %v", err))
 
-	return "", fmt.Errorf(strings.Join(errs, "; "))
+	return "", errors.New(strings.Join(errs, "; "))
 }
